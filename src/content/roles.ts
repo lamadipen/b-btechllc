@@ -1,0 +1,17 @@
+export const roles = [
+  "Software Engineers",
+  "Java Developers",
+  ".NET Developers",
+  "Frontend Developers",
+  "React and Angular Developers",
+  "Mobile App Developers",
+  "Cloud Engineers",
+  "DevOps Engineers",
+  "Data Engineers",
+  "QA Automation Engineers",
+  "Business Analysts",
+  "Project and Product Managers",
+  "UI/UX Designers",
+  "Cybersecurity Professionals",
+  "AI and Machine Learning Engineers",
+] as const;
