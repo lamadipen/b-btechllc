@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 112" role="img" aria-labelledby="title desc">
+  <title id="title">B&amp;BTech LLC</title>
+  <desc id="desc">B&amp;BTech LLC horizontal logo with the tagline Talent that delivers. Technology that scales.</desc>
+  <g transform="translate(0 8)">
+    <path fill="#0B1F3A" fill-rule="evenodd" d="M5 7h27c15 0 25 8 25 20 0 7-4 13-10 16 8 3 13 10 13 19 0 14-11 23-27 23H5V7Zm15 14v15h12c6 0 10-3 10-8s-4-7-10-7H20Zm0 29v21h13c7 0 12-4 12-10 0-7-5-11-12-11H20Z"/>
+    <path fill="#2563EB" d="M52 12h18c14 0 24 9 24 21 0 7-3 13-9 17 7 4 11 10 11 18 0 13-10 20-24 20H43V73h29c6 0 10-3 10-8s-4-8-10-8H55V42h15c6 0 10-3 10-8s-4-8-10-8H52V12Z"/>
+    <path fill="#0D9488" d="M42 40h8v4h-6l-8 8-3-3 9-9Zm11 4h9v4h-9v-4Z"/>
+    <rect width="10" height="10" x="47" y="41" fill="#fff" stroke="#0D9488" stroke-width="4" rx="2"/>
+  </g>
+  <text x="118" y="63" fill="#0B1F3A" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" letter-spacing="-2">B&amp;B<tspan fill="#2563EB">Tech</tspan><tspan fill="#0D9488" font-size="19" letter-spacing="2"> LLC</tspan></text>
+  <path fill="#0D9488" d="M119 76h34v3h-34z"/>
+  <text x="161" y="82" fill="#0B1F3A" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" letter-spacing=".45">Talent that delivers. Technology that scales.</text>
+</svg>
