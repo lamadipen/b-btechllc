@@ -11,7 +11,7 @@ Production-oriented Next.js website for B&BTech LLC’s technology staffing and 
 - Lucide icons
 - Vitest and Playwright
 
-Public content is statically rendered where practical. Interactive JavaScript is limited to the accessible mobile menu, careers filters, and forms. Business details live in `src/content`, while form persistence is isolated behind `src/lib/integrations`.
+The entire application is statically exported to `out/`. Interactive JavaScript is limited to the accessible mobile menu, careers filters, and forms. Owner-editable content lives in JSON files under `src/content`.
 
 Typography uses a modern system sans-serif stack to keep production builds network-independent and avoid font-loading layout shifts.
 
@@ -30,23 +30,18 @@ Open `http://localhost:3000`.
 ## Environment variables
 
 - `NEXT_PUBLIC_SITE_URL`: canonical production origin.
-- `FORM_INTEGRATION`: currently `mock`; add an approved production adapter before changing it.
-- `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `FIREBASE_STORAGE_BUCKET`: optional server-side Firebase Admin placeholders.
-- `NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY`: optional App Check public site key.
+- `NEXT_PUBLIC_FORM_ENDPOINT`: HTTPS endpoint from a form-to-email provider such as Formspree, Web3Forms, or Basin.
+- `NEXT_PUBLIC_CONTACT_EMAIL`: recipient used by the email-client fallback when no provider endpoint is configured.
 
-Never expose Firebase Admin credentials through `NEXT_PUBLIC_` variables.
+Variables prefixed with `NEXT_PUBLIC_` are included in browser code. Never place a private provider key or email account credential in them.
 
-## Forms and Firebase readiness
+## Forms
 
-All forms use React Hook Form and Zod in the browser and repeat validation in `/api/forms/[kind]`. The default mock adapter intentionally returns a clear “not connected” message and does not store personal data.
+All forms use React Hook Form and Zod in the browser. When `NEXT_PUBLIC_FORM_ENDPOINT` is configured, the browser posts `FormData` directly to that provider. Configure the destination email, spam protection, allowed domains, retention, and notifications in the provider dashboard.
 
-Before launch:
+When no endpoint is configured, submitting opens the visitor’s email application with the form values prefilled. This fallback cannot attach a resume automatically and never claims that an email was sent.
 
-1. Install and initialize `firebase-admin` in a server-only adapter.
-2. Save inquiries in a protected Firestore collection.
-3. Stream resumes to a private Storage bucket with strict file type and size limits.
-4. Add App Check verification, least-privilege security rules, access logging, retention, and deletion procedures.
-5. Replace the mock selection in `src/lib/integrations/index.ts` only after the integration is tested.
+Before launch, confirm the selected provider supports file uploads if the candidate resume field remains enabled.
 
 ## Quality commands
 
@@ -62,6 +57,20 @@ npm run build
 
 ## Deployment
 
+### Firebase Hosting
+
+```bash
+npm ci
+cp .env.example .env.local
+# Set NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_CONTACT_EMAIL, and optionally NEXT_PUBLIC_FORM_ENDPOINT.
+npm run build
+firebase login
+firebase use --add
+firebase deploy --only hosting
+```
+
+`npm run build` generates the deployable site in `out/`. The checked-in `firebase.json` publishes that directory with clean URLs and long-lived caching for fingerprinted assets.
+
 ### Vercel
 
 1. Import the repository into Vercel.
@@ -70,9 +79,9 @@ npm run build
 4. Run the default Next.js build.
 5. Verify forms, redirects, metadata, `robots.txt`, and `sitemap.xml` on the preview deployment before promoting it.
 
-### Other Node hosting
+### Other static hosting
 
-Run `npm run build`, then `npm start`. Use Node.js 20.9+, terminate TLS at the platform edge, and configure environment variables outside source control.
+Run `npm run build`, then publish the generated `out/` directory to any static hosting platform.
 
 ## Owner-provided information required before launch
 
@@ -82,7 +91,7 @@ Run `npm run build`, then `npm start`. Use Node.js 20.9+, terminate TLS at the p
 - Verified client testimonials
 - Approved case studies and outcomes
 - Final privacy policy and terms reviewed for operating jurisdictions
-- Production form/CRM/ATS/email integration and data-retention rules
+- Form-to-email endpoint, verified recipient, spam protection, and data-retention rules
 - Canonical production domain
 
 ## Logo preview

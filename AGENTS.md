@@ -4,9 +4,9 @@
 
 - Use Next.js App Router and Server Components by default.
 - Add `"use client"` only for interaction, browser APIs, or client-side form state.
-- Keep business copy in `src/content`; do not scatter owner-editable facts across components.
-- Keep secrets and privileged integrations server-only.
-- Use the adapter boundary in `src/lib/integrations` for form persistence and resume storage.
+- Keep owner-editable business copy in JSON files under `src/content`; use thin TypeScript wrappers only for types and computed values.
+- Preserve static export compatibility. Do not add API routes, server actions, middleware, or runtime server dependencies.
+- Forms may post only to the approved `NEXT_PUBLIC_FORM_ENDPOINT`; never embed provider secret keys in browser code.
 
 ## Product and content
 

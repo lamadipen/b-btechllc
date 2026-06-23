@@ -3,6 +3,7 @@ export const alt =
   "B&BTech LLC — Talent that delivers. Technology that scales.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 export default function Image() {
   return new ImageResponse(
     <div

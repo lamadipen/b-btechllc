@@ -73,13 +73,4 @@ export const candidateSchema = z.object({
   resume: z.any().optional(),
 });
 
-export const serverSchemas = {
-  staffing: staffingSchema,
-  project: projectSchema,
-  contact: contactSchema,
-  candidate: candidateSchema
-    .omit({ resume: true })
-    .extend({ resumeName: optional }),
-};
-
-export type FormKind = keyof typeof serverSchemas;
+export type FormKind = "staffing" | "project" | "contact" | "candidate";

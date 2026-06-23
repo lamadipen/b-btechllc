@@ -128,7 +128,7 @@ export default function SoftwarePage() {
             kind="project"
             fields={projectFields}
             title="Software project inquiry"
-            intro="This development build validates requests but does not persist data until an owner-approved integration is configured."
+            intro="Submissions use the configured form-to-email provider; without one, the visitor’s email application opens with the details prefilled."
           />
         </div>
       </section>

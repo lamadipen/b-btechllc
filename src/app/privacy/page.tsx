@@ -36,12 +36,13 @@ export default function Privacy() {
         </ul>
       </section>
       <section>
-        <h2>Development status</h2>
+        <h2>Form processing</h2>
         <p>
-          The default development adapter validates submissions but does not
-          store or transmit them. Before launch, the owner must configure a
-          secure integration, retention schedule, access controls, and deletion
-          process.
+          Forms are processed in the browser and sent to the form-to-email
+          provider configured by the site owner. If no provider is configured,
+          the site opens the visitor&apos;s email application instead. Before
+          launch, the owner must document the selected provider, retention
+          schedule, access controls, and deletion process.
         </p>
       </section>
       <section>

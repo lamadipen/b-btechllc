@@ -49,7 +49,7 @@ export default function Careers() {
             kind="candidate"
             fields={candidateFields}
             title="Candidate profile"
-            intro="Resume storage is disabled in development. Configure the secure server-side integration and data-retention policy before accepting applications."
+            intro="Resume upload requires a form-to-email provider that supports multipart file attachments. With the email-client fallback, candidates attach their resume manually."
           />
         </div>
       </section>

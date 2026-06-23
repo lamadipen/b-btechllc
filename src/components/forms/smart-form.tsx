@@ -54,7 +54,7 @@ export function SmartForm({
   intro: string;
 }) {
   const [status, setStatus] = useState<{
-    type: "idle" | "success" | "error";
+    type: "idle" | "success" | "error" | "info";
     message?: string;
   }>({ type: "idle" });
   const schema = schemas[kind];
@@ -81,31 +81,44 @@ export function SmartForm({
             : "careers_click",
     );
     try {
-      let body: BodyInit;
-      const headers: HeadersInit = {};
-      if (kind === "candidate") {
-        const data = new FormData();
-        Object.entries(values).forEach(([key, value]) => {
-          if (value instanceof FileList) {
-            if (value[0]) data.append(key, value[0]);
-          } else data.append(key, String(value));
+      const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
+      if (!endpoint) {
+        const recipient =
+          process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@your-domain.example";
+        const lines = Object.entries(values)
+          .filter(([key]) => key !== "website" && key !== "resume")
+          .map(([key, value]) => `${key}: ${String(value ?? "")}`)
+          .join("\n");
+        window.location.assign(
+          `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(`B&BTech ${kind} inquiry`)}&body=${encodeURIComponent(lines)}`,
+        );
+        setStatus({
+          type: "info",
+          message:
+            "Your email application has been opened with the form details. Please review and send it. Resume files must be attached manually when using this fallback.",
         });
-        body = data;
-      } else {
-        body = JSON.stringify(values);
-        headers["Content-Type"] = "application/json";
+        return;
       }
-      const response = await fetch(`/api/forms/${kind}`, {
+
+      const data = new FormData();
+      data.append("form_kind", kind);
+      data.append("_subject", `B&BTech ${kind} inquiry`);
+      Object.entries(values).forEach(([key, value]) => {
+        if (value instanceof FileList) {
+          if (value[0]) data.append(key, value[0]);
+        } else data.append(key, String(value ?? ""));
+      });
+      const response = await fetch(endpoint, {
         method: "POST",
-        headers,
-        body,
+        headers: { Accept: "application/json" },
+        body: data,
       });
-      const result = await response.json();
+      if (!response.ok) throw new Error("Submission provider rejected request");
       setStatus({
-        type: response.ok ? "success" : "error",
-        message: result.message,
+        type: "success",
+        message: "Thank you. Your message has been sent.",
       });
-      if (response.ok && kind !== "contact")
+      if (kind !== "contact")
         track(
           `${kind === "candidate" ? "candidate_application" : `${kind}_form`}_submitted` as Parameters<
             typeof track
@@ -114,7 +127,8 @@ export function SmartForm({
     } catch {
       setStatus({
         type: "error",
-        message: "The request could not be sent. Please try again later.",
+        message:
+          "The message could not be sent. Please try again or use the published contact email.",
       });
     }
   };
@@ -236,7 +250,9 @@ export function SmartForm({
                 "mt-4 rounded-xl p-4 text-sm leading-6",
                 status.type === "success"
                   ? "bg-emerald-50 text-emerald-800"
-                  : "bg-amber-50 text-amber-900",
+                  : status.type === "info"
+                    ? "bg-blue-50 text-blue-900"
+                    : "bg-amber-50 text-amber-900",
               )}
             >
               {status.message}

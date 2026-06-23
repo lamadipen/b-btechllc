@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { company } from "@/content/company";
 import { jobs } from "@/content/jobs";
+export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",

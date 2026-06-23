@@ -146,7 +146,7 @@ export default function StaffingPage() {
             kind="staffing"
             fields={staffingFields}
             title="Staffing inquiry"
-            intro="Required fields are marked. This development build validates requests but does not persist data until an owner-approved integration is configured."
+            intro="Required fields are marked. Submissions use the configured form-to-email provider; without one, the visitor’s email application opens with the details prefilled."
           />
         </div>
       </section>
